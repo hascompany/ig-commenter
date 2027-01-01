@@ -14,7 +14,7 @@ npm test
 | 이름 | 설명 | 기본값 |
 |---|---|---|
 | `OPENAI_API_KEY` | OpenAI API 키 (필수) | - |
-| `OPENAI_MODEL` | 사용할 모델 | `gpt-4o-mini` |
+| `OPENAI_MODEL` | 사용할 모델 | `gpt-6-luna` |
 | `PORT` | 서버 포트 | `10000` |
 
 ## API

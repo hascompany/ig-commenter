@@ -6,11 +6,11 @@ import {
   extractShortcode,
   parseCaption,
   parseComments,
-  supportsTemperature,
+  samplingParams,
   createRateLimiter
 } from './lib.js';
 
-const MODEL = process.env.OPENAI_MODEL || 'gpt-4o-mini';
+const MODEL = process.env.OPENAI_MODEL || 'gpt-6-luna';
 const MAX_LINK_LENGTH = 300;
 const FETCH_TIMEOUT_MS = 10000;
 
@@ -67,9 +67,9 @@ async function generateComments({ caption, count }) {
     messages: [
       { role: 'system', content: SYSTEM_PROMPT },
       { role: 'user', content: `Write ${n} comments for this caption:\n${caption}` }
-    ]
+    ],
+    ...samplingParams(MODEL)
   };
-  if (supportsTemperature(MODEL)) params.temperature = 0.9;
 
   const resp = await openai.chat.completions.create(params);
   return parseComments(resp.choices?.[0]?.message?.content, n);
