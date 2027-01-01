@@ -48,9 +48,13 @@ export function parseComments(text, n) {
     .slice(0, n);
 }
 
-// GPT-5 / o 시리즈는 temperature 지정을 지원하지 않는 경우가 있어 생략
-export function supportsTemperature(model) {
-  return !/^(gpt-5|o\d)/i.test(model);
+// 모델별 샘플링 파라미터
+// - gpt-6-luna: reasoning_effort가 none일 때만 temperature 허용 (추론 토큰 비용도 방지)
+// - 그 외 추론 모델(GPT-5 이상, o 시리즈): temperature를 거부할 수 있어 생략
+export function samplingParams(model) {
+  if (/^gpt-6-luna/i.test(model)) return { reasoning_effort: 'none', temperature: 0.9 };
+  if (/^(gpt-([5-9]|\d{2,})|o\d)/i.test(model)) return {};
+  return { temperature: 0.9 };
 }
 
 // 메모리 기반 간단한 IP별 rate limiter

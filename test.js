@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extractShortcode, decodeEntities, parseCaption, parseComments, supportsTemperature } from './lib.js';
+import { extractShortcode, decodeEntities, parseCaption, parseComments, samplingParams } from './lib.js';
 
 test('extractShortcode', () => {
   assert.equal(extractShortcode('https://www.instagram.com/p/ABC_12-x/?igsh=1'), 'ABC_12-x');
@@ -33,7 +33,8 @@ test('parseComments strips list markers only at line start', () => {
   assert.equal(parseComments('a\nb\nc', 2).length, 2);
 });
 
-test('supportsTemperature', () => {
-  assert.equal(supportsTemperature('gpt-4o-mini'), true);
-  assert.equal(supportsTemperature('gpt-5.4-mini'), false);
+test('samplingParams', () => {
+  assert.deepEqual(samplingParams('gpt-6-luna'), { reasoning_effort: 'none', temperature: 0.9 });
+  assert.deepEqual(samplingParams('gpt-4o-mini'), { temperature: 0.9 });
+  for (const m of ['gpt-5.4-mini', 'gpt-6-astra', 'o3']) assert.deepEqual(samplingParams(m), {});
 });
